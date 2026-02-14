@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Will You Be My Valentine? 💖</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ffc0cb, #ff4d6d);
+      margin: 0;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 800px;
+      margin: 60px auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 { color: #ff3366; }
+    h2 { margin-top: 40px; color: #e6005c; }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yesBtn { background:#ff4d6d; color:white; }
+    #noBtn, #finalNoBtn { background:#ff99aa; }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    #noBtn:hover,
+    #finalNoBtn:hover {
+      animation: shake 0.3s infinite;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    ul {
+      text-align:left;
+      line-height: 1.6;
+    }
+
+    #page2 { display:none; }
+    #finalMessage { display:none; font-size:20px; color:#ff3366; margin-top:20px; }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      animation: fall linear forwards;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="card">
+  <h1>Will You Be My Valentine? 💖</h1>
+
+  <p>From the moment we started this journey, my world changed forever.</p>
+  <p>You are my best friend, my home, my forever.</p>
+  <p>I would choose you in every lifetime. ❤️</p>
+
+  <button id="yesBtn" onclick="goToPage2()">Yes 💘</button>
+  <button id="noBtn">No 💔</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="card">
+
+  <h1>Our Beautiful Journey ❤️</h1>
+
+  <!-- FIRST MEMORY -->
+  <h2>📍 Our First Picture – Cincinnati</h2>
+  <img src="photo.jpg">
+  <ul>
+    <li>The beginning of something so special.</li>
+    <li>Our first captured smiles together.</li>
+    <li>The moment my heart quietly chose you.</li>
+  </ul>
+
+  <!-- PROPOSAL -->
+  <h2>🌅 The Proposal</h2>
+  <img src="proposal.jpg">
+  <ul>
+    <li>A sunset that changed our lives forever.</li>
+    <li>The most beautiful “Yes” I have ever said.</li>
+    <li>The day our forever officially began.</li>
+  </ul>
+
+  <!-- ENGAGEMENT -->
+  <h2>💍 Our Engagement</h2>
+  <img src="engagement.jpg">
+  <ul>
+    <li>Two families becoming one.</li>
+    <li>Promises made with love and blessings.</li>
+    <li>The start of building our dream together.</li>
+  </ul>
+
+  <!-- WEDDING -->
+  <h2>💒 Our Wedding Day</h2>
+  <img src="wedding.jpeg">
+  <ul>
+    <li>The day I became yours forever.</li>
+    <li>Hand in hand, heart to heart.</li>
+    <li>A sacred promise to walk through life together.</li>
+    <li>The most beautiful chapter of our love story.</li>
+  </ul>
+
+  <!-- FINAL SECTION -->
+  <h2>Will you keep choosing me forever? 💕</h2>
+  <button onclick="showForever()">Yes, Always ❤️</button>
+  <button id="finalNoBtn">No 😏</button>
+
+  <div id="finalMessage">
+    Forever with you is my favorite place to be. ❤️🥰
+  </div>
+
+</div>
+
+<script>
+  function goToPage2() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+    launchConfetti();
+  }
+
+  function showForever() {
+    document.getElementById("finalMessage").style.display = "block";
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const colors = ["#ff4d6d", "#ffcc00", "#00ccff", "#66ff66", "#ff66cc"];
+
+    for (let i = 0; i < 40; i++) {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 4000);
+    }
+  }
+</script>
+
+</body>
+</html>
